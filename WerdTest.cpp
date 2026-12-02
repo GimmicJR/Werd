@@ -19,3 +19,25 @@ TEST(WerdTest, smoke_test) {
   Werd game("Secret");
   ASSERT_EQ( true, game.guess("Secret") );
 }
+
+TEST(WerdTest, right_answer){
+	Werd game("abc");
+	EXPECT_TRUE(game.guess("abc"));
+}
+
+TEST(WerdTest, wrong_answer){
+	Werd game("abc");
+	EXPECT_FALSE(game.guess("acb");)
+}
+
+TEST(WerdTest, big_size_too_late){
+	Werd game("abc");
+	EXPECT_FALSE(game.guess("abb"));
+	EXPECT_FALSE(game.guess("abb"));
+	EXPECT_FALSE(game.guess("abb"));
+	EXPECT_FALSE(game.guess("abbb"));
+}
+
+TEST(WerdTest, right_size_too_late){
+	
+}
