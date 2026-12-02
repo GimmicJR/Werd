@@ -27,17 +27,40 @@ TEST(WerdTest, right_answer){
 
 TEST(WerdTest, wrong_answer){
 	Werd game("abc");
-	EXPECT_FALSE(game.guess("acb");)
+	EXPECT_FALSE(game.guess("acb"));
 }
 
-TEST(WerdTest, big_size_too_late){
+TEST(WerdTest, wrong_size_guesses){
+	Werd game("abc");
+	EXPECT_FALSE(game.guess("abcb"));
+	EXPECT_FALSE(game.guess("abfb"));
+	EXPECT_FALSE(game.guess("a0bb"));
+	EXPECT_FALSE(game.guess("albb"));
+	EXPECT_FALSE(game.guess("abb"));
+	EXPECT_TRUE(game.guesses()==5);
+}
+
+TEST(WerdTest, too_many){
 	Werd game("abc");
 	EXPECT_FALSE(game.guess("abb"));
 	EXPECT_FALSE(game.guess("abb"));
 	EXPECT_FALSE(game.guess("abb"));
-	EXPECT_FALSE(game.guess("abbb"));
+	EXPECT_FALSE(game.guess("abb"));
+	EXPECT_FALSE(game.guess("abb"));
+	EXPECT_TRUE(game.guesses()==5);
 }
 
-TEST(WerdTest, right_size_too_late){
-	
+TEST(WerdTest, same_distance){
+	Werd game("Jack");
+	EXPECT_TRUE(0==game.distance("Jack"));
+}
+
+TEST(WerdTest, empty_string){
+	Werd game("Kevin");
+	EXPECT_TRUE(5==game.distance(""));
+}
+
+TEST(WerdTest, completly_wrong){
+	Werd game("Kevin");
+	EXPECT_TRUE(5==game.distance("NoKev"));
 }
